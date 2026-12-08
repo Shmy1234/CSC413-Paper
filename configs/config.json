@@ -1,0 +1,83 @@
+{
+    "dataset": "Dark Ecology Dataset",
+    "dataset_version": "1.1.0",
+    "dataset_url": "https://zenodo.org/records/18433334",
+    "training_years": [
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+    ],
+    "validation_years": [
+        2020,
+        2021,
+        2022
+    ],
+    "test_years": [
+        2023,
+        2024,
+        2025
+    ],
+    "selected_stations": [
+        "KMRX",
+        "KGYX",
+        "KCBW",
+        "KLWX",
+        "KOHX",
+        "KMKX",
+        "KLZK",
+        "KAPX",
+        "KFSD",
+        "KLSX"
+    ],
+    "number_of_stations": 10,
+    "observation_period": "night",
+    "spring_window": {
+        "start": "03-01",
+        "end": "05-31"
+    },
+    "fall_window": {
+        "start": "08-15",
+        "end": "11-30"
+    },
+    "maximum_missing_fraction": 0.05,
+    "minimum_station_coverage": 0.95,
+    "minimum_input_coverage": 0.75,
+    "activity_definition": "traffic / period_length",
+    "station_threshold_percentile": 0.9,
+    "classification_rule": "activity_rate > station_threshold",
+    "activity_transformation": "log1p",
+    "normalization": "global training mean and standard deviation",
+    "minimum_sequence_length": 7,
+    "maximum_sequence_length": 14,
+    "prediction_horizon_nights": 1,
+    "sequence_length_selection": "uniform random selection among eligible lengths",
+    "sequence_random_seeds": {
+        "train": 42,
+        "validation": 43,
+        "test": 44
+    },
+    "padding_direction": "right",
+    "padding_value": 0.0,
+    "missing_activity_placeholder": 0.0,
+    "feature_order": [
+        "feature_activity",
+        "feature_missing",
+        "feature_threshold"
+    ],
+    "sample_counts": {
+        "train": 25706,
+        "validation": 5380,
+        "test": 5486
+    }
+}
