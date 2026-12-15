@@ -31,7 +31,7 @@ def pred(model, data, batchSize=64):
     return torch.cat(clsOut), torch.cat(regOut)
 
 
-def fit(model, trainData, valData, clsScore, epochs=20, batchSize=64, lr=0.001,
+def fit(model, trainData, valData, clsScore, epochs=40, batchSize=64, lr=0.001,
         saveName="joint", regScore=None, norm=None, clsWeight=1, regWeight=1,
         weightDecay=0):
     n = len(trainData["X"])

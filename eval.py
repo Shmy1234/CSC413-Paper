@@ -1,4 +1,7 @@
+import numpy as np
 import torch
+from sklearn.metrics import precision_recall_curve
+
 
 def cls(probs, labels, cutoff=0.5):
     probs = probs.detach().cpu().reshape(-1)
@@ -8,7 +11,7 @@ def cls(probs, labels, cutoff=0.5):
     predLow = ~predHigh
     actualHigh = labels == 1
     actualLow = labels == 0
-    
+
     tp = (actualHigh & predHigh).sum().item()
     fp = (actualLow & predHigh).sum().item()
     fn = (actualHigh & predLow).sum().item()
@@ -40,8 +43,17 @@ def cls(probs, labels, cutoff=0.5):
                 ap += (seenPos - prevPos) / totalPos * seenPos / (i + 1)
                 prevPos = seenPos
 
-    return {"ap": ap, "precision": prec, "recall": rec, 
+    return {"ap": ap, "precision": prec, "recall": rec,
             "f1": f1}
+
+
+def chooseCutoff(probs, labels):
+    precision, recall, cutoffs = precision_recall_curve(
+        labels.numpy().reshape(-1), probs.numpy().reshape(-1)
+    )
+    f1 = 2 * precision[:-1] * recall[:-1] / np.maximum(precision[:-1] + recall[:-1], 1e-12)
+    return float(cutoffs[f1.argmax()])
+
 
 def reg(preds, actual, mean, std):
     preds = preds.detach().cpu().reshape(-1)
@@ -49,5 +61,5 @@ def reg(preds, actual, mean, std):
     preds = torch.expm1(preds * std + mean)
     diff = preds - actual
 
-    return {"mae": diff.abs().mean().item(), 
+    return {"mae": diff.abs().mean().item(),
             "rmse": (diff ** 2).mean().sqrt().item()}
