@@ -29,7 +29,7 @@ We also later evaluated two calendar control models that retain the joint archit
 
 ### Parameter Counts
 
-For input dimension d and hidden dimension h, the total number of LSTM parameters is:
+An LSTM contains four gates, each with input weights, recurrent weights, and two bias vectors. For input dimension d and hidden dimension h, the total number of LSTM parameters is:
 
 $$
 4hd + 4h^2 + 8h
@@ -256,8 +256,8 @@ Missing observations, differences in radar coverage, and the selection of statio
 
 ## Authors
 
-Sahil Regonda: Responsible for the joint model implementation, control experiments, and model evaluation.
+Sahil Regonda: Responsible for the joint model implementation, control experiments, and model evaluation. Wrote the Model Architecture, Results, Ethical Considerations, and Conclusion sections of the paper.
 
-Prem Patel: Responsible for regression model implementation, regression baselines, and exploratory data analysis
+Prem Patel: Responsible for regression model implementation, regression baselines, and exploratory data analysis. Wrote the Background and Related Work, Data, and Limitations sections of the paper.
 
-Arjun Jayakrishna: Responsible for data preprocessing, classification baselines, classification model implementation, and combined model analysis
+Arjun Jayakrishna: Responsible for data preprocessing, classification baselines, classification model implementation, and combined model analysis. Wrote the Abstract, Introduction, and Discussion sections of the paper.
